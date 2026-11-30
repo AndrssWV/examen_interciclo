@@ -44,7 +44,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="r in reservas" :key="r.codigo">
+        <tr v-for="r in reservas" :key="r.codigo" >
           <td>{{ r.codigo }}</td>
           <td>{{ r.huesped }}</td>
           <td>{{ r.alojamiento }}</td>
@@ -83,11 +83,12 @@ async function guardar() {
   try {
     await reservaService.crear(form.value);
     mensajeC.value = 'Reserva confirmada automáticamente (estado: Aprobada).';
-    
+    guardar();
   } catch (e) {
     mensajeC.value = `Error: ${e.message}`;
   }
 }
 
-
+onMounted(cargar);
+defineExpose({ cargar })
 </script>
